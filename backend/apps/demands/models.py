@@ -4,7 +4,7 @@ from django.conf import settings
 
 class Group(models.Model):
     name = models.CharField("Nome", max_length=200)
-    descriptrion = models.TextField()
+    description = models.TextField()
 
     class Meta:
         verbose_name = "Grupo"
@@ -19,10 +19,7 @@ class System(models.Model):
     title = models.CharField("Titulo", max_length=200)
     description = models.TextField()
     group = models.ForeignKey(
-        Group,
-        on_delete=models.PROTECT,
-        related_name="systems",
-        verbose_name="Sistema"
+        Group, on_delete=models.PROTECT, related_name="systems", verbose_name="Sistema"
     )
     created_at = models.DateTimeField("Data de cadastro", auto_now_add=True)
     updated_at = models.DateTimeField(
@@ -50,6 +47,9 @@ class Demands(models.Model):
         IN_PROGRESS = "in_progress", "Em andamento"
         COMPLETED = "completed", "Finalizado"
 
+    system = models.ForeignKey(
+        System, on_delete=models.PROTECT, related_name="demands", verbose_name="Sistema"
+    )
     title = models.CharField("Titulo", max_length=200)
     description = models.TextField()
     requester = models.ForeignKey(
@@ -63,18 +63,20 @@ class Demands(models.Model):
         on_delete=models.PROTECT,
         related_name="developer_demands",
         verbose_name="Desenvolvedor",
+        null=True,
+        blank=True,
     )
     priority = models.CharField(
         "Prioridade",
         max_length=10,
         choices=Priority.choices,
-        default=Priority.MEMBER,
+        default=Priority.LOW,
     )
     status = models.CharField(
         "Status",
-        max_length=10,
+        max_length=15,
         choices=Status.choices,
-        default=Status.MEMBER,
+        default=Status.PENDING,
     )
     created_at = models.DateTimeField("Data de cadastro", auto_now_add=True)
     updated_at = models.DateTimeField(
@@ -93,10 +95,7 @@ class Demands(models.Model):
 
 class Topic(models.Model):
     demanda = models.ForeignKey(
-        Demands,
-        on_delete=models.CASCADE,
-        related_name="topics",
-        verbose_name="Demanda"
+        Demands, on_delete=models.CASCADE, related_name="topics", verbose_name="Demanda"
     )
     title = models.CharField("Titulo", max_length=200)
     description = models.TextField()
@@ -117,3 +116,8 @@ class Topic(models.Model):
 
     def __str__(self):
         return self.title
+
+
+# TODO: implementar
+class Version_Rule(models.Model):
+    pass
