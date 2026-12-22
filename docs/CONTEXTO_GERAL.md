@@ -241,7 +241,7 @@ Cada evento deverá registrar, quando aplicável:
 - Django.
 - Django REST Framework.
 - API REST.
-- PostgreSQL.
+- SQLite.
 - Autenticação e autorização por perfil.
 - Documentação da API.
 
